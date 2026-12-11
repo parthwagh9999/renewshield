@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>RenewShield</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><h1>RenewShield</h1><span class="sub">Free-Trial &amp; Spend Watchdog</span></div>
+      </div>
+      <button class="btn btn-ghost" id="resetSavedBtn" title="Reset saved counter" style="font-size:11px;padding:4px 8px">Reset Saved</button>
+    </header>
+
+    <section class="card dual tabular">
+      <div class="box"><strong id="moSpend">$0</strong><span style="font-size:11px;color:var(--muted)">Monthly Eq. Spend</span></div>
+      <div class="box"><strong style="color:var(--accent)" id="totSaved">$0</strong><span style="font-size:11px;color:var(--muted)">Saved Cancelling</span></div>
+    </section>
+
+    <section class="card col">
+      <span class="section-label" style="margin:0">Log Free Trial or Subscription</span>
+      <div class="row" style="gap:6px">
+        <input class="input" id="sName" placeholder="Service name">
+        <select class="input" id="sCurr" style="width:52px;padding:7px 4px;text-align:center">
+          <option value="$">$</option>
+          <option value="₹">₹</option>
+          <option value="€">€</option>
+          <option value="£">£</option>
+        </select>
+        <input class="input" id="sPrice" type="number" step="0.01" placeholder="Price" style="width:74px">
+      </div>
+      <div class="row" style="gap:6px">
+        <select class="input" id="sDays">
+          <option value="7">7-day trial</option>
+          <option value="14">14-day trial</option>
+          <option value="30">30-day trial</option>
+          <option value="custom">Custom trial date</option>
+          <option value="sub_weekly">Paid Weekly Sub</option>
+          <option value="sub_monthly">Paid Monthly Sub</option>
+          <option value="sub_annual">Paid Annual Sub</option>
+        </select>
+        <input class="input" id="sEndDate" type="date" style="width:134px" title="Trial end or next renewal date">
+        <button class="btn btn-primary" id="addBtn">Log</button>
+      </div>
+      <input class="input" id="sCancelUrl" placeholder="Cancel / billing URL (https://...)" style="font-size:11.5px;padding:6px 9px">
+      <label class="row" style="justify-content:flex-start;gap:6px;font-size:11.5px;color:var(--muted);cursor:pointer">
+        <input type="checkbox" id="sRemind" checked>
+        <span>Send 48h &amp; 12h renewal/trial alerts</span>
+      </label>
+    </section>
+
+    <div class="segmented" id="viewTabs">
+      <button class="seg-btn active" data-tab="active" id="tabActive">Active (0)</button>
+      <button class="seg-btn" data-tab="cancelled" id="tabCancelled">Cancelled History (0)</button>
+    </div>
+
+    <div class="list" id="entryList" style="max-height:190px"></div>
+
+    <footer class="footer">
+      <span>Local-only · Click alert to open cancel page</span>
+      <button class="btn btn-ghost" id="clearAllBtn" style="padding:4px 8px;font-size:11px">Clear All</button>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

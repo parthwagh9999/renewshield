@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "RenewShield \u2014 Free-Trial & Subscription Watchdog",
+  "version": "1.0.0",
+  "description": "Alerts you 48h before free trials bill and tracks monthly recurring spend locally.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "RenewShield"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
