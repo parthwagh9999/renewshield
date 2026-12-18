@@ -6,6 +6,16 @@
 
 ![RenewShield Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Trial & Subscription Shield | 2. Active Renewals & .ICS Alerts |
+| :---: | :---: |
+| ![1. Trial & Subscription Shield](docs/01-overview.png)<br>_Add free trials or recurring plans with automated renewal countdowns._ | ![2. Active Renewals & .ICS Alerts](docs/02-action.png)<br>_Track days remaining and export .ics calendar cancellation reminders._ |
+
+| 3. Total Saved Tracker | 4. Reset Savings Counter |
+| :---: | :---: |
+| ![3. Total Saved Tracker](docs/03-controls.png)<br>_Mark cancelled trials ✓ to track cumulative money saved._ | ![4. Reset Savings Counter](docs/04-result.png)<br>_Clear saved counter or prune completed trials cleanly._ |
+
 ## Overview
 Alerts you 48h before free trials bill and tracks monthly recurring spend locally. Built using `Toolbar Action Popup, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -52,6 +62,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
